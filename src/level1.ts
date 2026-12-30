@@ -16,6 +16,8 @@ export interface Level {
   stairs: [number, number][];
   /** [column, row]. */
   coins: [number, number][];
+  /** Fire flowers: [column, row]. */
+  flowers: [number, number][];
   /** Starting columns of ground enemies. */
   enemies: number[];
 }
@@ -62,6 +64,7 @@ export const level1: Level = {
     [83, 6], [84, 6], [85, 6],
     [97, 11], [98, 11], [99, 11],
   ],
+  flowers: [[13, 8]],
   enemies: [18, 33, 37, 56, 68, 82, 87],
 };
 

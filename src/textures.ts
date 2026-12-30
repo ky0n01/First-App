@@ -34,12 +34,28 @@ export function createTextures(scene: Phaser.Scene): void {
   });
 
   // Faces right; flipped when walking left.
-  draw('player', 24, 32, (g) => {
-    g.fillStyle(0x2f5fd0).fillRoundedRect(1, 4, 22, 24, 6);
-    g.fillStyle(0xffe0bd).fillRect(9, 9, 14, 9);
-    g.fillStyle(0x1b2430).fillRect(17, 11, 3, 5);
-    g.fillStyle(0xffc83d).fillRect(1, 2, 22, 5);
-    g.fillStyle(0x1b2430).fillRect(3, 28, 7, 4).fillRect(14, 28, 7, 4);
+  const drawPlayer = (key: string, shirt: number, cap: number) =>
+    draw(key, 24, 32, (g) => {
+      g.fillStyle(shirt).fillRoundedRect(1, 4, 22, 24, 6);
+      g.fillStyle(0xffe0bd).fillRect(9, 9, 14, 9);
+      g.fillStyle(0x1b2430).fillRect(17, 11, 3, 5);
+      g.fillStyle(cap).fillRect(1, 2, 22, 5);
+      g.fillStyle(0x1b2430).fillRect(3, 28, 7, 4).fillRect(14, 28, 7, 4);
+    });
+  drawPlayer('player', 0x2f5fd0, 0xffc83d);
+  drawPlayer('player-fire', 0xe0483e, 0xffffff);
+
+  draw('flower', 24, 28, (g) => {
+    g.fillStyle(0x3a8f3a).fillRect(10, 14, 4, 14);
+    g.fillEllipse(6, 23, 10, 5).fillEllipse(18, 23, 10, 5);
+    g.fillStyle(0xe0483e).fillEllipse(12, 9, 24, 18);
+    g.fillStyle(0xffd84a).fillEllipse(12, 9, 16, 11);
+    g.fillStyle(0x1b2430).fillRect(8, 7, 2, 5).fillRect(14, 7, 2, 5);
+  });
+
+  draw('fireball', 12, 12, (g) => {
+    g.fillStyle(0xe0483e).fillCircle(6, 6, 6);
+    g.fillStyle(0xffd84a).fillCircle(6, 6, 3);
   });
 
   draw('enemy', 28, 24, (g) => {
